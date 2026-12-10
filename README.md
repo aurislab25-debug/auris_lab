@@ -37,7 +37,7 @@ Il sito ha due alberi di pagine paralleli: quelle in italiano nella root e il lo
 1. ~~Numero WhatsApp reale~~ — impostato in [`js/main.js`](js/main.js) (`AURIS_CONFIG.whatsappNumber`): `+39 366 805 3210`.
 2. ~~Email reale~~ — impostata in [`js/main.js`](js/main.js) (`AURIS_CONFIG.email`): `auris.lab.25@gmail.com`.
 3. **Foto prodotti** — sostituire i file placeholder in `img/prodotti/` e `img/brand/` con scatti reali (stesso nome file, o aggiorna i percorsi in `data/products.json`).
-4. **Dominio** — `robots.txt`, `sitemap.xml` e i tag `hreflang` in ogni pagina (IT ed EN) puntano a `https://aurislab.it/`: aggiornare tutti e tre insieme con il dominio Vercel/personalizzato reale (attualmente `https://auris-lab-25.vercel.app/`).
+4. ~~Dominio~~ — `robots.txt`, `sitemap.xml` e i tag `hreflang` (IT ed EN) puntano a `https://auris-lab-25.vercel.app/`. Se un giorno colleghi un dominio personalizzato, aggiorna tutti e tre insieme.
 
 ## Aggiungere o modificare un prodotto
 

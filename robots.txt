@@ -3,4 +3,4 @@ Allow: /
 # Copre anche le pagine in inglese sotto /en/ (nessuna regola dedicata necessaria)
 Disallow: /admin/
 
-Sitemap: https://aurislab.it/sitemap.xml
+Sitemap: https://auris-lab-25.vercel.app/sitemap.xml

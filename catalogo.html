@@ -2,13 +2,14 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
+  <script src="js/effects.js"></script>
   <script src="js/locale-redirect.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalogo — Auri's Lab</title>
   <meta name="description" content="Tutte le borse Auri's Lab: pezzi disponibili subito e modelli realizzabili su ordinazione, all'uncinetto e fatti a mano a Torino.">
-  <link rel="alternate" hreflang="it" href="https://aurislab.it/catalogo.html">
-  <link rel="alternate" hreflang="en" href="https://aurislab.it/en/catalogo.html">
-  <link rel="alternate" hreflang="x-default" href="https://aurislab.it/catalogo.html">
+  <link rel="alternate" hreflang="it" href="https://auris-lab-25.vercel.app/catalogo.html">
+  <link rel="alternate" hreflang="en" href="https://auris-lab-25.vercel.app/en/catalogo.html">
+  <link rel="alternate" hreflang="x-default" href="https://auris-lab-25.vercel.app/catalogo.html">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +63,17 @@
         <div class="filter-bar" role="group" aria-label="Filtra il catalogo">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tutte</button>
           <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Solo disponibili</button>
+          <button type="button" class="filter-btn" data-filter="favs" aria-pressed="false">♥ Preferiti<span class="fav-count"></span></button>
         </div>
+        <div class="catalog-tools">
+          <div class="chip-row" id="category-chips" role="group" aria-label="Categorie"></div>
+          <label class="sort-select">Ordina <select id="catalog-sort"></select></label>
+        </div>
+        <div class="fav-bar" id="fav-bar" hidden>
+          <span class="fav-bar-text"></span>
+          <a class="btn btn-primary" data-wa-link data-wa-message="">Chiedi su WhatsApp</a>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
         <div class="product-grid" id="catalog-grid">
           <p class="empty-state">Caricamento catalogo…</p>
         </div>
@@ -95,6 +106,7 @@
             <li><a href="catalogo.html">Catalogo</a></li>
             <li><a href="chi-siamo.html">Chi siamo</a></li>
             <li><a href="contatti.html">Contatti</a></li>
+            <li><a href="contatti.html#faq">Domande frequenti</a></li>
           </ul>
         </div>
         <div class="footer-col">

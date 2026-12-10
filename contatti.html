@@ -2,13 +2,14 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
+  <script src="js/effects.js"></script>
   <script src="js/locale-redirect.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contatti — Auri's Lab</title>
   <meta name="description" content="Contatta Auri's Lab su WhatsApp o Instagram per acquisti, richieste su misura o informazioni. Sede a Torino, spedizioni in tutta Italia.">
-  <link rel="alternate" hreflang="it" href="https://aurislab.it/contatti.html">
-  <link rel="alternate" hreflang="en" href="https://aurislab.it/en/contatti.html">
-  <link rel="alternate" hreflang="x-default" href="https://aurislab.it/contatti.html">
+  <link rel="alternate" hreflang="it" href="https://auris-lab-25.vercel.app/contatti.html">
+  <link rel="alternate" hreflang="en" href="https://auris-lab-25.vercel.app/en/contatti.html">
+  <link rel="alternate" hreflang="x-default" href="https://auris-lab-25.vercel.app/contatti.html">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,33 +87,95 @@
       </div>
     </section>
 
-    <section class="section section--alt">
-      <div class="container" style="max-width:640px;">
+    <section class="section section--alt" id="su-misura">
+      <div class="container" style="max-width:720px;">
         <div class="section-head">
           <span class="eyebrow">Richiesta su misura</span>
-          <h2>Raccontaci cosa hai in mente</h2>
-          <p class="lede">Questo modulo apre direttamente la tua app di posta con i campi già compilati: nessun dato viene inviato a noi tramite il sito.</p>
+          <h2>Componi la tua borsa</h2>
+          <p class="lede">Scegli un modello di partenza e raccontaci colori e misure: il sito prepara il messaggio, tu lo controlli e lo invii su WhatsApp o via email.</p>
         </div>
-        <form id="contact-form">
-          <div class="form-group">
-            <label for="cf-name">Nome</label>
-            <input type="text" id="cf-name" name="name" required autocomplete="name">
+        <form id="custom-form" class="custom-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cr-model">Modello di partenza</label>
+              <select id="cr-model" name="model"><option value="">Nessuno, ho un'idea mia</option></select>
+            </div>
+            <div class="form-group">
+              <label for="cr-type">Tipo di borsa</label>
+              <select id="cr-type" name="type"><option value="">Indifferente / da decidere</option><option value="other">Altro</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cr-colors">Colori</label>
+              <input type="text" id="cr-colors" name="colors" placeholder="es. panna e terracotta, un solo colore…">
+            </div>
+            <div class="form-group">
+              <label for="cr-size">Misura</label>
+              <input type="text" id="cr-size" name="size" placeholder="es. come il modello, oppure 25 × 18 cm">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cr-when">Per quando ti serve (facoltativo)</label>
+              <input type="text" id="cr-when" name="when" placeholder="es. entro fine mese, nessuna fretta…">
+            </div>
+            <div class="form-group">
+              <label for="cr-name">Il tuo nome (facoltativo)</label>
+              <input type="text" id="cr-name" name="name" autocomplete="given-name">
+            </div>
           </div>
           <div class="form-group">
-            <label for="cf-email">La tua email</label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email">
+            <label for="cr-notes">Altri dettagli</label>
+            <textarea id="cr-notes" name="notes" placeholder="Manico, chiusura, fodera, un'occasione speciale…"></textarea>
           </div>
-          <div class="form-group">
-            <label for="cf-message">Cosa vorresti realizzare</label>
-            <textarea id="cf-message" name="message" required placeholder="Modello, colori, dimensioni, tempistiche desiderate…"></textarea>
+          <p class="form-hint" style="margin:0 0 6px;">Anteprima del messaggio</p>
+          <div class="msg-preview" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" value="whatsapp">Invia su WhatsApp</button>
+            <button type="submit" class="btn btn-outline" value="email">Preferisco l'email</button>
           </div>
-          <p class="form-hint">Al invio si aprirà il tuo programma di posta con l'email già pronta da controllare e inviare.</p>
-          <button type="submit" class="btn btn-primary btn-block">Componi l'email</button>
+          <p class="form-hint" style="margin:16px 0 0;">Nessun dato viene inviato tramite il sito: si apre WhatsApp o la tua app di posta con il messaggio pronto.</p>
         </form>
       </div>
     </section>
 
-    <section class="section" style="text-align:center;">
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Domande frequenti</span>
+          <h2>Prima di scriverci</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Quanto ci vuole per ricevere una borsa?</summary>
+            <p>I pezzi segnati come “disponibili” sono già pronti per la spedizione. Per quelli su ordinazione servono almeno due settimane, con ordine entro il giovedì sera; in caso di lista d'attesa i tempi possono arrivare a diversi mesi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Posso chiedere una borsa su misura?</summary>
+            <p>Sì: colori, dimensioni e dettagli. Compila la richiesta qui sopra oppure scrivici su WhatsApp, e valutiamo insieme cosa si può realizzare.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Come si acquista e come si paga?</summary>
+            <p>Sul sito non c'è un carrello: scrivici su WhatsApp, ti confermiamo disponibilità, prezzo e spedizione, e ci accordiamo direttamente sul pagamento.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Spedite in tutta Italia? E all'estero?</summary>
+            <p>Sì, spediamo in tutta Italia dal laboratorio di Torino. Per l'estero scrivici prima su WhatsApp per verificare tempi e costi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Di che materiale sono le borse?</summary>
+            <p>Per lo più lycra, a volte un misto cotone: dipende dal gomitolo. Trovi i materiali di ogni borsa nella sua scheda prodotto.</p>
+          </details>
+          <details class="faq-item">
+            <summary>La borsa sarà identica a quella in foto?</summary>
+            <p>Ogni pezzo è fatto a mano: piccole variazioni di tensione del filo, di forma o di colore sono la firma del lavoro artigianale, non un difetto.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" style="text-align:center;">
       <div class="container">
         <span class="eyebrow">Dove siamo</span>
         <h2>Torino, spedizioni in tutta Italia</h2>
@@ -137,6 +200,7 @@
             <li><a href="catalogo.html">Catalogo</a></li>
             <li><a href="chi-siamo.html">Chi siamo</a></li>
             <li><a href="contatti.html">Contatti</a></li>
+            <li><a href="contatti.html#faq">Domande frequenti</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -165,16 +229,7 @@
   </a>
 
   <script src="js/main.js"></script>
-  <script>
-    document.getElementById("contact-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("cf-name").value;
-      const email = document.getElementById("cf-email").value;
-      const message = document.getElementById("cf-message").value;
-      const subject = `Richiesta su misura da ${name}`;
-      const body = `${message}\n\n---\nNome: ${name}\nEmail: ${email}`;
-      window.location.href = `mailto:${AURIS_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/products.js"></script>
 </body>
 </html>
